@@ -8,7 +8,6 @@ This demo runs **two containers** on a single VM with **2× NVIDIA GPUs** and co
 - **decode** container (GPU1): Ray worker + DecodeService  
 - **benchmarks**: latency, tokens/sec, GPU utilization logs  
 
----
 
 ## 🔎 How It Works
 
@@ -24,7 +23,6 @@ This demo runs **two containers** on a single VM with **2× NVIDIA GPUs** and co
 
 👉 **Prefill is usually the most GPU-intensive stage** because compute scales linearly with prompt length.
 
----
 
 ### 2. **Decode**
 
@@ -34,7 +32,6 @@ This demo runs **two containers** on a single VM with **2× NVIDIA GPUs** and co
 
 👉 Decode is mainly **latency-bound**, while GPU load per token is much lighter compared to prefill.
 
----
 
 ## ⚡ Quick Start
 
