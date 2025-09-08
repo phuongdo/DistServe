@@ -12,6 +12,8 @@ This demo runs **two containers** on a single VM with **2× NVIDIA GPUs** and co
 
 ## 🔎 How It Works
 
+![alt text](image.png)
+
 ### 1. **Prefill**
 
 - Processes the **entire input prompt sequence**.  
