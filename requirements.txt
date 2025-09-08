@@ -1,0 +1,8 @@
+ray[default]==2.34.0
+fastapi==0.111.0
+uvicorn==0.30.3
+transformers==4.43.3
+torch>=2.2.0
+accelerate>=0.33.0
+pydantic==2.8.2
+requests==2.32.3

@@ -1,0 +1,56 @@
+services:
+  prefill:
+    build:
+      context: .
+      dockerfile: Dockerfile.prefill
+    container_name: prefill
+    environment:
+      - MODEL_NAME=${MODEL_NAME:-gpt2}
+      - MAX_NEW_TOKENS_LIMIT=${MAX_NEW_TOKENS_LIMIT:-64}
+      - TRUST_REMOTE_CODE=${TRUST_REMOTE_CODE:-0}
+      - RAY_HEAD=auto
+      - SERVE_HTTP_HOST=0.0.0.0
+      - SERVE_HTTP_PORT=8000
+      - RAY_memory_usage_threshold=0.99
+    ports:
+      - "8000:8000"
+      - "8265:8265"
+    volumes:
+      - rayspill:/tmp/ray_spill
+    mem_limit: "6g"
+    shm_size: "2g"
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              device_ids: ["0"]          # ← pick ONE: device_ids OR count (not both)
+              capabilities: ["gpu"]      # if your validator prefers, use: [["gpu"]]
+
+  decode:
+    build:
+      context: .
+      dockerfile: Dockerfile.decode
+    container_name: decode
+    depends_on:
+      - prefill
+    environment:
+      - MODEL_NAME=${MODEL_NAME:-gpt2}
+      - MAX_NEW_TOKENS_LIMIT=${MAX_NEW_TOKENS_LIMIT:-64}
+      - TRUST_REMOTE_CODE=${TRUST_REMOTE_CODE:-0}
+      - RAY_HEAD_HOST=prefill
+      - RAY_memory_usage_threshold=0.99
+    volumes:
+      - rayspill:/tmp/ray_spill
+    mem_limit: "12g"
+    shm_size: "2g"
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              device_ids: ["1"]          # ← GPU 1 for decode
+              capabilities: ["gpu"]
+
+volumes:
+  rayspill:
